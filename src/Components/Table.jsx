@@ -10,8 +10,9 @@ export default function Table() {
   ]);
 
   return (
-    <div>
+    <section className="recent-uploads">
       <h2 className="text-2xl font-semibold mb-4 mt-16">Recent Uploads</h2>
+      <div className="overflow-x-auto">
       <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">
         <thead className="bg-[#0A7692] text-white">
           <tr>
@@ -33,6 +34,7 @@ export default function Table() {
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </section>
   );
 }
