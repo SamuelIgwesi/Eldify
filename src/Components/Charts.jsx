@@ -27,11 +27,12 @@ const data = [
 
 const UserArtistChart = () => {
   return (
-    <div className="ml-0 sm:h-[50%] md:w-[100%] h-[400px] bg-white shadow-lg rounded-xl p-4 mt-8">
+    <section className="growth-chart bg-white rounded-xl p-4 mt-8">
       <h2 className="text-xl font-semibold mb-3 text-gray-700">
         User & Artist Growth (2025)
       </h2>
 
+      <div className="growth-chart-canvas">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}
@@ -58,7 +59,8 @@ const UserArtistChart = () => {
           />
         </AreaChart>
       </ResponsiveContainer>
-    </div>
+      </div>
+    </section>
   );
 };
 

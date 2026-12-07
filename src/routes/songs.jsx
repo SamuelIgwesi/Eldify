@@ -12,26 +12,26 @@ export default function Songs() {
     <div>
       <h1 className="text-2xl font-bold mb-6">Songs</h1>
 
-      <div className=" p-6 rounded-lg shadow-lg">
-        <table className="min-w-full rounded-lg text-left border-b-gray-200 text-white">
-          <thead className="bg-[#0A7692] p-4">
+      <div className="overflow-x-auto rounded-lg shadow-sm">
+        <table className="min-w-full rounded-lg text-left">
+          <thead className="bg-[#0A7692] text-white">
             <tr className="border-b border-gray-400">
-              <th className="pb-2">S/N</th>
-              <th className="pb-2">Title</th>
-              <th className="pb-2">Artist</th>
-              <th className="pb-2">Plays</th>
+              <th className="py-3 px-4">S/N</th>
+              <th className="py-3 px-4">Title</th>
+              <th className="py-3 px-4">Artist</th>
+              <th className="py-3 px-4">Plays</th>
             </tr>
           </thead>
           <tbody className="text-black">
             {songs.map((song, index) => (
               <tr
                 key={song.id}
-                className="border-b border-gray-700 hover:bg-gray-300 transition"
+                className="border-b border-gray-100 hover:bg-gray-50 transition"
               >
-                <td className="py-2">{index + 1}</td>
-                <td className="py-2">{song.title}</td>
-                <td className="py-2">{song.artist}</td>
-                <td className="py-2">{song.plays.toLocaleString()}</td>
+                <td className="py-3 px-4">{index + 1}</td>
+                <td className="py-3 px-4">{song.title}</td>
+                <td className="py-3 px-4">{song.artist}</td>
+                <td className="py-3 px-4">{song.plays.toLocaleString()}</td>
               </tr>
             ))}
           </tbody>

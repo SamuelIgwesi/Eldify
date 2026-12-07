@@ -1,69 +1,30 @@
 import { useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import imgLogo from "../assets/logo.png";
 
-function Header() {
+export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
   return (
-    <header className="flex items-center justify-between bg-white p-2 shadow-md fixed w-full z-40">
-      {/* Logo */}
-      <img src={imgLogo} alt="Eldify Logo" className="h-12 ml-4" />
-
-      {/* Right Section */}
-      <div className="flex mr-8 space-x-4 items-center relative">
-        {/* Search */}
-        <div className="relative flex items-center">
-          <SearchIcon
-            className="absolute left-2 text-gray-500"
-            fontSize="small"
-          />
-          <input
-            type="search"
-            className="pl-8 border border-gray-400 rounded-md w-full md:w-48 focus:outline-none focus:ring-2 focus:ring-[#0A7692]"
-            placeholder="Search..."
-          />
-        </div>
-
-        {/* Profile */}
-        <div className="relative flex items-center justify-center">
-          <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500"
-            alt="Profile"
-            className="w-8 h-8 rounded-full object-cover mr-1"
-          />
-
-          {/* Dropdown Button */}
-          <button
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="leading-4 text-left hover:cursor-pointer"
-            id="dropdownDefaultButton"
-            type="button"
-          >
-            <h2 className="text-gray-700 sm:text-sm">Samuel Igwesi</h2>
-            <p className="text-gray-500 text-xs md:text-sm">Admin</p>
-            <ArrowDropDownIcon
-              fontSize="medium"
-              className="text-gray-500 absolute left-30 top-5"
-            />
+    <header className="topbar">
+      <a className="brand" href="/dashboard" aria-label="Eldify dashboard"><img src={imgLogo} alt="" /><span>Eldify</span></a>
+      <label className="global-search">
+        <SearchIcon fontSize="small" />
+        <input type="search" placeholder="Search anything..." aria-label="Search" />
+        <kbd>⌘ K</kbd>
+      </label>
+      <div className="topbar-actions">
+        <button className="icon-button notification-button" aria-label="Notifications"><NotificationsNoneIcon /></button>
+        <div className="profile-wrap">
+          <button onClick={() => setIsDropdownOpen(!isDropdownOpen)} className="profile-button" aria-expanded={isDropdownOpen} type="button">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop" alt="" />
+            <span className="profile-copy"><strong>Samuel Igwesi</strong><small>Administrator</small></span>
+            <ArrowDropDownIcon className="profile-chevron" />
           </button>
-
-          {/* Dropdown Menu */}
-          {isDropdownOpen && (
-            <ul className="absolute -right-4 mt-32 bg-white border border-gray-200 rounded-lg shadow-md w-44 text-sm text-gray-700">
-              <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                Profile
-              </li>
-              <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                Logout
-              </li>
-            </ul>
-          )}
+          {isDropdownOpen && <div className="profile-menu"><button type="button">Your profile</button><button type="button">Sign out</button></div>}
         </div>
       </div>
     </header>
   );
 }
-
-export default Header;
